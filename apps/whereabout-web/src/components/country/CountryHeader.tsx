@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { cssVars, isWhitish, readableTextColor, type SectionColors } from "@/lib/color";
 import type { ExchangeRate, LanguageEntry } from "@/lib/types";
+import { CountryMarks } from "../AccountsGate";
 import SiteHeader from "../SiteHeader";
 import { DeparturesBar } from "./LocalFacts";
 import { sortLanguages } from "./LanguageSection";
@@ -21,6 +22,7 @@ interface Props {
   header: SectionColors;
   nav: string;
   onOpenDetails: () => void;
+  onOpenConverter: () => void;
 }
 
 // Logo row (color 1), masthead (color 2) and the ink departures bar all stick.
@@ -39,6 +41,7 @@ export default function CountryHeader(p: Props) {
               <div className={`tk-eyebrow ${styles.eyebrow}`}>DESTINATION</div>
               <h1 className={styles.name}>{p.name}</h1>
               {hemisphere && <div className={`tf-sub ${styles.hemisphere}`}>{hemisphere}</div>}
+              {hasFacts && <CountryMarks isoCode={p.isoCode} />}
             </div>
             <div className={styles.flagCol}>
               <StampFlag
@@ -49,7 +52,7 @@ export default function CountryHeader(p: Props) {
             </div>
           </div>
         </div>
-        {hasFacts && <DeparturesBar {...p} onOpen={p.onOpenDetails} />}
+        {hasFacts && <DeparturesBar {...p} onOpen={p.onOpenDetails} onConvert={p.onOpenConverter} />}
       </div>
     </>
   );

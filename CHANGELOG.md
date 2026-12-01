@@ -18,8 +18,27 @@ refactors/doc updates unless they're worth calling out.
 ## [Unreleased]
 
 ### Added
+- Sign in or create an account with a code sent by email, from a new Sign in
+  link in the header. Staging only (behind the `accounts` flag); not
+  visible on prod yet.
+- Mark a country as Visited and/or Interested from the top of its page,
+  and see your marked countries on the Account page. Staging only
+  (behind the `accounts` flag); not visible on prod yet.
+- Set up your profile after creating an account: your name, who can see
+  your profile, a profile photo, and the countries you've visited or want
+  to visit. Everything but the name can be skipped, and Edit profile on
+  the Account page brings the steps back. Staging only (behind the
+  `accounts` flag); not visible on prod yet.
 - "Holidays" section on the country page — public holidays, sourced from
   Nager.Date. Data is imported; the section isn't in the app yet.
+
+## [0.15.0] — 2026-12-01
+
+### Added
+- A currency converter on every country page: tap CONVERT on the time and
+  currency bar, type an amount in US dollars or the local currency, and the
+  other side fills in. Uses the live rate loaded with the page, so you no
+  longer leave the site to convert.
 
 ## [0.14.1] — 2026-11-25
 

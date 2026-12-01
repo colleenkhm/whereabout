@@ -76,6 +76,28 @@ Local runs always use the dev Supabase project.
 
   Re-link to dev afterwards so the default target stays dev.
 
+- **Feature flags** live in `apps/whereabout-web/src/lib/features.ts`
+  and are baked in at build time. Each is off unless its env var is
+  `"true"`. Staging and CI turn them on; the prod build leaves them unset,
+  so gated code ships to prod only when the var is added to
+  `deploy-web.yml`. Add the var to `apps/whereabout-web/.env.local` to
+  turn a flag on locally.
+
+  | Flag | Env var | Gates |
+  | --- | --- | --- |
+  | `accounts` | `NEXT_PUBLIC_FEATURE_ACCOUNTS` | Accounts UI and sign-in |
+
+  Import accounts components only through
+  `src/components/AccountsGate.tsx`. Checking the flag inside a server
+  component hides the UI but still ships its code (see HANDOFF.md
+  2026-11-25, account creation).
+
+  **Before turning `accounts` on in prod:** deploy `send-auth-email` to
+  prod and enable its Send Email hook there (setup steps are at the top of
+  `supabase/functions/send-auth-email/index.ts`). Skip
+  `AUTH_EMAIL_SUBJECT_PREFIX`, which is dev only. Without the hook,
+  prod sends Supabase's link-only email, and sign-in by code can't work.
+
 All `.env*` files are gitignored.
 
 ### GitHub secrets
