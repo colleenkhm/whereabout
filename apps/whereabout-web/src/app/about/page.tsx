@@ -98,10 +98,9 @@ export default function About() {
             </div>
             <div>
               <SerratedSticker className={`s-body ${styles.sticker}`}>
-                <strong>whereabout</strong> is in beta. Information is still being collected and checked, so some countries are thinner
-                than others. If something is missing or wrong, head to <Link href="/contribute" className={styles.inlineLink}>
-                  Get involved
-                </Link> to add or dispute information.
+                <strong>whereabout</strong> is in beta and built for US users at the moment. The lift of making this global, or even expanding it to a second country, would require more hands and resources. If you are interested in being a part of this project please get involved <Link href="/contribute" className={styles.inlineLink}>
+                  here
+                </Link>.
               </SerratedSticker>
             </div>
           </div>
