@@ -32,6 +32,13 @@ refactors/doc updates unless they're worth calling out.
 - "Holidays" section on the country page — public holidays, sourced from
   Nager.Date. Data is imported; the section isn't in the app yet.
 
+## [0.15.1] — 2026-12-08
+
+### Changed
+- The BETA label now reads US BETA, and the About page explains that
+  whereabout is built for US users for now, and how to get involved in
+  taking it further.
+
 ## [0.15.0] — 2026-12-01
 
 ### Added
