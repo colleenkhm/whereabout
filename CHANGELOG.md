@@ -32,12 +32,22 @@ refactors/doc updates unless they're worth calling out.
 - Your traveler profile on the Account page: name, home base, photo on a
   stamp, trip and companion counts, and a postcard for every trip, grouped
   by year. Add or edit trips (countries, dates, a name and a photo) with
-  "Where to next?", and filter postcards by tapping a country's stamp. Pick
+  "New trip", and filter postcards by tapping a country's stamp. Pick
   one of eight profile colors in setup. Share your link to add travel
   companions: they send a request, you accept. Companions can see each
   other's trips; "Anyone with my link" opens your profile to everyone you
   send it to. Staging only (behind the `accounts` flag); not visible on
   prod yet.
+- A page for every trip: tap a postcard to open it. Each trip is marked
+  past, current or future. Future and current trips show a countdown, the
+  itinerary with arrival dates per country, each country's travel advisory,
+  visa and entry summary, exchange rate and converter, the national public
+  holidays during your stay, and a private pre-trip checklist. Past trips
+  show the itinerary, a photo gallery, your notes from the trip, and a
+  placeholder for the places you went. Trips are edited from their page
+  now, and anyone who can see your profile can see your trip pages, photos
+  and notes (the checklist stays yours only). Staging only (behind the
+  `accounts` flag); not visible on prod yet.
 - "Holidays" section on the country page — public holidays, sourced from
   Nager.Date. Data is imported; the section isn't in the app yet.
 

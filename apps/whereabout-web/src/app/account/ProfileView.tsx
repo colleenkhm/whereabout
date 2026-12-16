@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 import { MdOutlineLuggage, MdOutlinePeople, MdOutlinePerson, MdOutlinePublic } from "react-icons/md";
 import PaperTexture from "@/components/PaperTexture";
@@ -13,7 +14,8 @@ import { cssVars } from "@/lib/color";
 import { fetchCompanions, fetchFriendRequests, initialOf, type Companion, type FriendRequest } from "@/lib/friends";
 import { fetchPublicProfile, profileHref, type PublicProfile } from "@/lib/profile";
 import { themeOf } from "@/lib/themes";
-import { fetchTrips, tripPhotoUrl, type Trip } from "@/lib/trips";
+import { groundCss, groundsFor } from "@/lib/postcards";
+import { fetchTrips, tripHref, useTripPhotoUrl, type Trip } from "@/lib/trips";
 import type { CountrySummary } from "@/lib/types";
 import { useAvatarUrl } from "./Avatar";
 import CompanionsSheet from "./CompanionsSheet";
@@ -46,6 +48,7 @@ export default function ProfileView({ profileId, viewer, countries, postcardColo
   const [filter, setFilter] = useState<string | null>(null);
   const [sheet, setSheet] = useState<SheetContent | null>(null);
 
+  const router = useRouter();
   const load = useCallback(() => fetchDashboard(profileId).then(setData), [profileId]);
 
   // Refetch on sign in / out: that changes what's visible.
@@ -67,21 +70,21 @@ export default function ProfileView({ profileId, viewer, countries, postcardColo
   const own = loaded?.profile.relationship === "self";
   const closeSheet = () => setSheet(null);
 
-  const openTrip = (trip?: Trip) => {
+  // Editing lives on the trip page; a new trip opens there once saved.
+  const newTrip = () => {
     if (!viewer) return;
     setSheet({
-      title: trip ? "Edit trip" : "Where to next?",
+      title: "New trip",
       icon: MdOutlineLuggage,
       colors,
       body: (
         <TripForm
-          key={trip?.id ?? "new"}
+          key="new"
           userId={viewer.id}
-          trip={trip}
           countries={countries}
-          onDone={() => {
+          onDone={(id) => {
             closeSheet();
-            load();
+            if (id) router.push(tripHref(id));
           }}
         />
       ),
@@ -124,7 +127,7 @@ export default function ProfileView({ profileId, viewer, countries, postcardColo
             filter={filter}
             setFilter={setFilter}
             onEdit={onEdit}
-            onTrip={own ? openTrip : undefined}
+            onNewTrip={own ? newTrip : undefined}
             onCompanions={openCompanions}
             onRelationshipChange={load}
             viewer={viewer}
@@ -170,7 +173,7 @@ function Dashboard({
   filter,
   setFilter,
   onEdit,
-  onTrip,
+  onNewTrip,
   onCompanions,
   onRelationshipChange,
   viewer,
@@ -181,7 +184,7 @@ function Dashboard({
   filter: string | null;
   setFilter: (iso: string | null) => void;
   onEdit?: () => void;
-  onTrip?: (trip?: Trip) => void;
+  onNewTrip?: () => void;
   onCompanions: () => void;
   onRelationshipChange: () => void;
   viewer: User | null;
@@ -246,86 +249,92 @@ function Dashboard({
             {count(profile.friendCount, "FRIEND", "FRIENDS")}
           </div>
 
-          <div className={styles.body}>
-            <section>
-              <div className={styles.sectionHead}>
-                <h2 className="tk-eyebrow">TRAVEL COMPANIONS</h2>
-                {(companions.length > 0 || own) && (
-                  <button type="button" className={styles.textButton} onClick={onCompanions}>
-                    {incoming > 0 ? `SEE ALL · ${incoming} NEW` : own && companions.length === 0 ? "INVITE" : "SEE ALL"}
-                  </button>
-                )}
-              </div>
-              {companions.length > 0 ? (
-                <ul className={styles.circles}>
-                  {companions.slice(0, 8).map((c) => (
-                    <li key={c.id}>
-                      <CompanionCircle companion={c} />
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className={`s-body ${styles.empty}`}>
-                  {own ? "No companions yet. Send someone your link to add each other." : "No companions to show."}
-                </p>
-              )}
-            </section>
-
-            {tripCountries.length > 0 && (
-              <section>
-                <h2 className={`tk-eyebrow ${styles.sectionHead}`}>TAP A STAMP TO FILTER</h2>
-                <ul className={styles.stamps}>
-                  <li>
-                    <button
-                      type="button"
-                      className={styles.stampButton}
-                      aria-pressed={active === null}
-                      onClick={() => setFilter(null)}
-                    >
-                      <Stamp
-                        outlined={active === null}
-                        label="All trips"
-                        code={`${trips.length}`}
-                        art={<MdOutlinePublic size={30} className={styles.allIcon} aria-hidden />}
-                      />
+          <div className={`${styles.body} ${styles.columns}`}>
+            {/* Desktop: companions and the stamp filter in a side column, postcards beside them. */}
+            <div className={styles.side}>
+              <section className={styles.companions}>
+                <div className={styles.sectionHead}>
+                  <h2 className="tk-eyebrow">TRAVEL COMPANIONS</h2>
+                  {(companions.length > 0 || own) && (
+                    <button type="button" className={`${styles.textButton} ${styles.companionsAction}`} onClick={onCompanions}>
+                      {incoming > 0 ? `SEE ALL · ${incoming} NEW` : own && companions.length === 0 ? "INVITE" : "SEE ALL"}
                     </button>
-                  </li>
-                  {tripCountries.map((iso) => (
-                    <li key={iso}>
+                  )}
+                </div>
+                {companions.length > 0 ? (
+                  <ul className={styles.circles}>
+                    {companions.slice(0, 8).map((c) => (
+                      <li key={c.id}>
+                        <CompanionCircle companion={c} />
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className={`s-body ${styles.empty}`}>
+                    {own ? "No companions yet. Send someone your link to add each other." : "No companions to show."}
+                  </p>
+                )}
+              </section>
+
+              {tripCountries.length > 0 && (
+                <section>
+                  <h2 className={`tk-eyebrow ${styles.sectionHead}`}>TAP A STAMP TO FILTER</h2>
+                  <ul className={styles.stamps}>
+                    <li>
                       <button
                         type="button"
                         className={styles.stampButton}
-                        aria-pressed={active === iso}
-                        onClick={() => setFilter(active === iso ? null : iso)}
+                        aria-pressed={active === null}
+                        onClick={() => setFilter(null)}
                       >
-                        <FlagStamp isoCode={iso} label={names.get(iso) ?? iso} outlined={active === iso} />
+                        <Stamp
+                          outlined={active === null}
+                          label="All trips"
+                          code={`${trips.length}`}
+                          art={<MdOutlinePublic size={30} className={styles.allIcon} aria-hidden />}
+                        />
                       </button>
                     </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+                    {tripCountries.map((iso) => (
+                      <li key={iso}>
+                        <button
+                          type="button"
+                          className={styles.stampButton}
+                          aria-pressed={active === iso}
+                          onClick={() => setFilter(active === iso ? null : iso)}
+                        >
+                          <FlagStamp isoCode={iso} label={names.get(iso) ?? iso} outlined={active === iso} />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
 
-            {years.map(([year, list]) => (
-              <section key={year}>
-                <h2 className={`tk-eyebrow ${styles.year}`}>{year}</h2>
-                <div className={styles.cards}>
-                  {list.map((t) => (
-                    <div key={t.id}>
-                      <Postcard trip={t} names={names} grounds={grounds.get(t.id) ?? []} onOpen={onTrip} />
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ))}
+            </div>
 
-            {trips.length === 0 && !own && <p className={`s-body ${styles.empty}`}>No trips yet.</p>}
+            <div className={styles.main}>
+              {years.map(([year, list]) => (
+                <section key={year}>
+                  <h2 className={`tk-eyebrow ${styles.year}`}>{year}</h2>
+                  <div className={styles.cards}>
+                    {list.map((t) => (
+                      <div key={t.id}>
+                        <Postcard trip={t} names={names} grounds={grounds.get(t.id) ?? []} own={own} />
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              ))}
 
-            {onTrip && (
-              <button type="button" className={styles.next} onClick={() => onTrip()}>
-                {trips.length === 0 ? "+ Add your first trip" : "+ Where to next?"}
-              </button>
-            )}
+              {trips.length === 0 && !own && <p className={`s-body ${styles.empty}`}>No trips yet.</p>}
+
+              {onNewTrip && (
+                <button type="button" className={styles.next} onClick={onNewTrip}>
+                  {trips.length === 0 ? "+ Add your first trip" : "+ New trip"}
+                </button>
+              )}
+            </div>
           </div>
         </>
       ) : (
@@ -362,16 +371,16 @@ function Postcard({
   trip,
   names,
   grounds,
-  onOpen,
+  own,
 }: {
   trip: Trip;
   names: Map<string, string>;
   grounds: string[];
-  onOpen?: (trip: Trip) => void;
+  own: boolean;
 }) {
   const [y, m] = trip.startDate.split("-");
   const place = trip.countryIds.map((iso) => names.get(iso) ?? iso).join(" + ");
-  const photo = usePhotoUrl(trip.photoPath);
+  const photo = useTripPhotoUrl(trip.photoPath);
   const inner = (
     <>
       <div className={styles.photo}>
@@ -379,7 +388,7 @@ function Postcard({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={photo} alt="" />
         ) : (
-          <span className={`tf-sub ${styles.photoHint}`}>{onOpen ? "[Add a trip photo]" : "[Trip photo]"}</span>
+          <span className={`tf-sub ${styles.photoHint}`}>{own ? "[Add a trip photo]" : "[Trip photo]"}</span>
         )}
         <span className={styles.cardStamps}>
           {trip.countryIds.slice(0, 3).map((iso) => (
@@ -401,54 +410,11 @@ function Postcard({
     </>
   );
   const style = cssVars({ "--ground": groundCss(grounds) });
-  return onOpen ? (
-    <button type="button" className={styles.postcard} style={style} onClick={() => onOpen(trip)} aria-label={`Edit trip: ${place}, ${MONTHS[Number(m) - 1]} ${y}`}>
+  return (
+    <Link href={tripHref(trip.id)} className={styles.postcard} style={style} aria-label={`${place}, ${MONTHS[Number(m) - 1]} ${y}`}>
       {inner}
-    </button>
-  ) : (
-    <article className={styles.postcard} style={style}>
-      {inner}
-    </article>
+    </Link>
   );
-}
-
-function usePhotoUrl(path: string | null): string | null {
-  const [url, setUrl] = useState<{ path: string; url: string } | null>(null);
-  useEffect(() => {
-    if (!path) return;
-    let live = true;
-    tripPhotoUrl(path).then((u) => live && u && setUrl({ path, url: u }));
-    return () => {
-      live = false;
-    };
-  }, [path]);
-  return path && url?.path === path ? url.url : null;
-}
-
-// One flag color per country; repeat visits step through the flag's colors.
-function groundsFor(trips: Trip[], all: Record<string, string[]>): Map<string, string[]> {
-  const seen = new Map<string, number>();
-  const out = new Map<string, string[]>();
-  for (const t of [...trips].reverse()) {
-    out.set(
-      t.id,
-      t.countryIds.map((iso) => {
-        const options = all[iso]?.length ? all[iso] : ["#1a1520"];
-        const n = seen.get(iso) ?? 0;
-        seen.set(iso, n + 1);
-        return options[n % options.length];
-      }),
-    );
-  }
-  return out;
-}
-
-// Several countries: slanted bands, like the mockup's Spain + Portugal.
-function groundCss(colors: string[]): string {
-  if (colors.length <= 1) return colors[0] ?? "#1a1520";
-  const step = 100 / colors.length;
-  const stops = colors.map((c, i) => `${c} ${(i * step).toFixed(1)}% ${((i + 1) * step).toFixed(1)}%`);
-  return `linear-gradient(105deg, ${stops.join(", ")})`;
 }
 
 function groupByYear(trips: Trip[]): [string, Trip[]][] {

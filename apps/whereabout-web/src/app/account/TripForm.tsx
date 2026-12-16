@@ -4,13 +4,14 @@ import { useRef, useState } from "react";
 import { MdClose } from "react-icons/md";
 import form from "@/components/country/ContributeForm.module.css";
 import { track } from "@/lib/analytics";
-import { deleteTrip, removeTripPhoto, saveTrip, TRIP_NAME_MAX, uploadTripPhoto, type Trip } from "@/lib/trips";
+import { deleteTrip, removeTripPhoto, saveTrip, TRIP_NAME_MAX, uploadTripPhoto, type TripDetail } from "@/lib/trips";
 import type { CountrySummary } from "@/lib/types";
 import CountrySearch from "../CountrySearch";
 import own from "./Account.module.css";
 import styles from "./Profile.module.css";
 
 // Add or edit a trip in the sheet. A picked photo uploads after the trip saves.
+// onDone gets the trip id, or null once deleted.
 export default function TripForm({
   userId,
   trip,
@@ -18,11 +19,14 @@ export default function TripForm({
   onDone,
 }: {
   userId: string;
-  trip?: Trip;
+  trip?: TripDetail;
   countries: CountrySummary[];
-  onDone: () => void;
+  onDone: (id: string | null) => void;
 }) {
   const [picked, setPicked] = useState<string[]>(trip?.countryIds ?? []);
+  const [arrivals, setArrivals] = useState<Record<string, string>>(() =>
+    Object.fromEntries((trip?.stops ?? []).map((s) => [s.countryId, s.arrivalDate ?? ""])),
+  );
   const [start, setStart] = useState(trip?.startDate ?? "");
   const [end, setEnd] = useState(trip?.endDate ?? "");
   const [name, setName] = useState(trip?.name ?? "");
@@ -35,7 +39,10 @@ export default function TripForm({
 
   const names = new Map(countries.map((c) => [c.isoCode, c.nameCommon]));
   const endBeforeStart = end !== "" && start !== "" && end < start;
-  const canSave = picked.length > 0 && start !== "" && !endBeforeStart && !busy;
+  // Arrivals only matter with 2+ countries; one country arrives on the start date.
+  const multi = picked.length > 1;
+  const arrivalError = multi ? checkArrivals(picked.map((iso) => arrivals[iso] ?? ""), start, end) : null;
+  const canSave = picked.length > 0 && start !== "" && !endBeforeStart && !arrivalError && !busy;
   const hasPhoto = !!photo || (!!trip?.photoPath && !dropPhoto);
 
   async function save(e: React.FormEvent) {
@@ -43,7 +50,8 @@ export default function TripForm({
     if (!canSave) return;
     setBusy(true);
     setError(null);
-    const draft = { name: name.trim() || null, startDate: start, endDate: end || null, countryIds: picked };
+    const stops = picked.map((iso) => ({ countryId: iso, arrivalDate: (multi && arrivals[iso]) || null }));
+    const draft = { name: name.trim() || null, startDate: start, endDate: end || null, stops };
     const id = await saveTrip(userId, draft, trip?.id);
     if (!id) {
       setBusy(false);
@@ -63,7 +71,7 @@ export default function TripForm({
       return setError("Trip saved, but couldn't remove the photo. Please try again.");
     }
     setBusy(false);
-    onDone();
+    onDone(id);
   }
 
   async function remove() {
@@ -74,7 +82,7 @@ export default function TripForm({
     setBusy(false);
     if (!ok) return setError("Couldn't delete this trip. Please try again.");
     track("trip-delete");
-    onDone();
+    onDone(null);
   }
 
   return (
@@ -123,6 +131,30 @@ export default function TripForm({
         </label>
       </div>
       {endBeforeStart && <span className="src-row error-text">The end date is before the start.</span>}
+
+      {multi && (
+        <div className={styles.field}>
+          <span className="s-body">
+            <b>Arrivals</b> (optional) When you get to each country.
+          </span>
+          <div className={styles.arrivals}>
+            {picked.map((iso) => (
+              <label key={iso} className={styles.arrival}>
+                <span className="s-body">{names.get(iso) ?? iso}</span>
+                <input
+                  type="date"
+                  className={form.input}
+                  value={arrivals[iso] ?? ""}
+                  min={start || undefined}
+                  max={end || undefined}
+                  onChange={(e) => setArrivals({ ...arrivals, [iso]: e.target.value })}
+                />
+              </label>
+            ))}
+          </div>
+          {arrivalError && <span className="src-row error-text">{arrivalError}</span>}
+        </div>
+      )}
 
       <label className={styles.field}>
         <span className="s-body">
@@ -193,4 +225,12 @@ export default function TripForm({
       </div>
     </form>
   );
+}
+
+// Inside the trip, and in the order the countries are listed. Blank ones are skipped.
+function checkArrivals(dates: string[], start: string, end: string): string | null {
+  const set = dates.filter((d) => d !== "");
+  if (set.some((d) => (start && d < start) || (end && d > end))) return "Arrivals need to fall within the trip dates.";
+  if (set.some((d, i) => i > 0 && d < set[i - 1])) return "Arrivals need to follow the order of the countries.";
+  return null;
 }
