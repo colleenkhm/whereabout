@@ -14,7 +14,7 @@
 }
 
 .inner {
-  max-width: 720px;
+  max-width: calc(var(--content-max) - 40px);
   margin: 0 auto;
 }
 
@@ -98,12 +98,26 @@
 }
 
 .body {
-  max-width: 720px;
+  max-width: var(--content-max);
   margin: 0 auto;
   padding: 22px 20px 40px;
   display: flex;
   flex-direction: column;
   gap: 26px;
+}
+
+/* Side column and main column: stacked on phones, side by side from 900px. */
+.side,
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+}
+
+.side:empty,
+.main:empty {
+  display: none;
 }
 
 .sectionHead {
@@ -240,8 +254,8 @@
   transform: rotate(0.6deg);
 }
 
-button.postcard {
-  cursor: pointer;
+a.postcard {
+  text-decoration: none;
 }
 
 .photo {
@@ -327,7 +341,7 @@ button.postcard {
   letter-spacing: 1px;
 }
 
-/* "+ Where to next?": dashed card, same edge and shadow as the postcards. */
+/* "+ New trip": dashed card, same edge and shadow as the postcards. */
 .next {
   width: 100%;
   padding: 26px 16px;
@@ -354,6 +368,34 @@ button.postcard {
 }
 
 @media (min-width: 900px) {
+  .masthead {
+    padding: 30px 20px;
+  }
+  .body {
+    padding: 32px 20px 56px;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 32px 48px;
+  }
+  /* INVITE / SEE ALL under the companions, not across from the postcards. */
+  .companions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .companions .sectionHead {
+    display: contents;
+  }
+  .companions h2 {
+    margin-bottom: 12px;
+  }
+  .companionsAction {
+    order: 1;
+    margin-top: 14px;
+  }
   .name {
     font-size: 56px;
   }
@@ -385,6 +427,20 @@ button.postcard {
 .dates {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Arrival per country: name left, date right. */
+.arrivals {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arrival {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
   gap: 12px;
 }
 

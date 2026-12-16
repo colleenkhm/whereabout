@@ -1,0 +1,371 @@
+/* Trip dashboard (#11). Builds on Profile.module.css; --main / --accent from the owner's theme. */
+
+/* Masthead on the postcard's flag ground (white-text-safe colors). */
+section.masthead {
+  background: var(--ground);
+  color: #fff;
+}
+
+.back {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Itinerary: numbered rows on one ink-edged card. */
+.itinerary {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 4px 14px;
+  border: 1.6px solid var(--ink);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--ink);
+  list-style: none;
+}
+
+.stop {
+  display: grid;
+  grid-template-columns: 20px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.stop + .stop {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.stopNumber {
+  font-family: var(--dm-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.stopName {
+  font-family: var(--fraunces);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.stopName:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.stopDates {
+  text-align: right;
+}
+
+.hint {
+  margin-top: 10px;
+  color: var(--ink-2);
+}
+
+/* Before you go: one card per country. */
+.essentials {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  border: 1.6px solid var(--ink);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cardTitle {
+  font-family: var(--fraunces);
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+/* Label left, value right; stacked on narrow screens. */
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.rowLabel {
+  color: var(--ink-2);
+}
+
+.rowValue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.rowValue > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.level {
+  font-family: var(--fraunces);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--level, var(--ink));
+}
+
+.clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.holidays {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.holidayList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.local {
+  color: var(--ink-2);
+}
+
+/* Checklist. */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.checkItem + .checkItem {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.checkLabel {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.checkLabel span {
+  overflow-wrap: anywhere;
+}
+
+.checkbox {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--main);
+}
+
+.checkDone {
+  color: var(--ink-2);
+  text-decoration: line-through;
+}
+
+.removeItem {
+  display: inline-flex;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.addItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.addItem button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+/* Past trips. */
+.placeholder {
+  padding: 12px;
+  border: 1.4px dashed color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: 6px;
+  color: var(--ink-2);
+}
+
+/* Photo grid: square crops, ink edge and offset shadow like the cards. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 1.6px solid var(--ink);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--card) 70%, var(--accent));
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.addThumb {
+  border-style: dashed;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--dm-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-align: center;
+}
+
+.addThumb:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.photoLarge {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border: 1.6px solid var(--ink);
+  border-radius: 6px;
+}
+
+.notes {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.notesInput {
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+}
+
+.notesActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.fullRow {
+  grid-column: 1 / -1;
+}
+
+.side:empty,
+.mainArea:empty {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .row {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .addItem {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .addItem button {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Side column left (row 1, then 2), main column spanning both rows on the right. */
+  .columns {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 32px 48px;
+  }
+  .side {
+    grid-column: 1;
+    align-self: start;
+    min-width: 0;
+  }
+  .mainArea {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    min-width: 0;
+  }
+  /* Main column cards side by side when there's room; one card fills it. */
+  .mainArea .essentials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+    align-items: start;
+  }
+  .gallery {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  /* Narrow side column: task on its own line, then date and ADD. */
+  .side .addItem {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .side .addItem input:first-child {
+    grid-column: 1 / -1;
+  }
+}

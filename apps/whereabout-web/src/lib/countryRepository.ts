@@ -60,6 +60,37 @@ export async function refreshIfStale(
   return fetchCountryBundle(bundle.country.isoCode, passportIso);
 }
 
+// Trip page (#11): just what a traveler checks before going, for several countries.
+export interface TripEssentials {
+  isoCode: string;
+  currencyCode: string | null;
+  currencyName: string | null;
+  advisories: TravelAdvisory[];
+  visa: VisaInfo | null;
+}
+
+export async function fetchTripEssentials(isoCodes: string[], passportIso = "US"): Promise<TripEssentials[] | null> {
+  if (isoCodes.length === 0) return [];
+  const { data, error } = await supabase()
+    .from("countries")
+    .select(
+      "iso_code, country_facts(currency_code, currency_name), travel_advisories(*), visa_requirements!destination_country_id(*)",
+    )
+    .in("iso_code", isoCodes)
+    .eq("visa_requirements.nationality_country_id", passportIso);
+  if (error) return null;
+  return (data as Row[]).map((row) => {
+    const facts = row.country_facts as Row | null;
+    return {
+      isoCode: row.iso_code as string,
+      currencyCode: str(facts?.currency_code),
+      currencyName: str(facts?.currency_name),
+      advisories: rows(row.travel_advisories).map(toAdvisory),
+      visa: toVisa(rows(row.visa_requirements), passportIso),
+    };
+  });
+}
+
 async function fetchCountryRow(isoCode: string, passportIso: string): Promise<Row | null> {
   const { data, error } = await supabase()
     .from("countries")

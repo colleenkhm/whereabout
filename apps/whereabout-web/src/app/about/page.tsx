@@ -60,6 +60,12 @@ const CREDITS: Credit[] = [
     links: [["exchangerate-api.com", "https://www.exchangerate-api.com/"]],
   },
   {
+    name: "Nager.Date",
+    usedFor: "Public holidays on trip pages",
+    notice: "Public holiday data from Nager.Date. Used non-commercially.",
+    links: [["date.nager.at", "https://date.nager.at/"]],
+  },
+  {
     name: "National censuses and surveys",
     usedFor: "Language speaker percentages",
     notice:
