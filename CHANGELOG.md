@@ -51,6 +51,10 @@ refactors/doc updates unless they're worth calling out.
 - "Holidays" section on the country page — public holidays, sourced from
   Nager.Date. Data is imported; the section isn't in the app yet.
 
+### Fixed
+- On phones, the header's Get involved and Sign in links no longer run off
+  the edge of the screen. They move to their own line when there isn't room.
+
 ## [0.15.1] — 2026-12-08
 
 ### Changed
