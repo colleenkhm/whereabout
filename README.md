@@ -97,6 +97,11 @@ Local runs always use the dev Supabase project.
   `supabase/functions/send-auth-email/index.ts`). Skip
   `AUTH_EMAIL_SUBJECT_PREFIX`, which is dev only. Without the hook,
   prod sends Supabase's link-only email, and sign-in by code can't work.
+  Then turn on bot protection (#121), **in this order**: add the
+  `TURNSTILE_SITE_KEY` secret and deploy, *then* enable CAPTCHA protection
+  (provider Turnstile, with the widget's secret key) in Supabase Auth.
+  The other order makes Supabase reject every sign-in code request,
+  because the site isn't sending tokens yet.
 
 All `.env*` files are gitignored.
 
@@ -108,3 +113,4 @@ All `.env*` files are gitignored.
 | `DEV_SUPABASE_URL`, `DEV_SUPABASE_PUBLISHABLE_KEY` | staging deploy |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | staging deploy |
 | `UMAMI_WEBSITE_ID` | production deploy (analytics; optional, unset = no tracking) |
+| `TURNSTILE_SITE_KEY` | CI, staging and production deploys (Cloudflare Turnstile bot check on sign-in; unset = no check) |

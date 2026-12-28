@@ -72,6 +72,13 @@ refactors/doc updates unless they're worth calling out.
 - On phones, the header's Get involved and Sign in links no longer run off
   the edge of the screen. They move to their own line when there isn't room.
 
+### Security
+- Sending a sign-in code now runs a quick bot check (Cloudflare
+  Turnstile). Most people won't see it; if it needs a click, a small box
+  appears under the form. Staging only (behind the `accounts` flag).
+- Every page now carries a Content Security Policy, so the browser only
+  runs the site's own scripts and only talks to the services it uses.
+
 ## [0.15.1] — 2026-12-08
 
 ### Changed

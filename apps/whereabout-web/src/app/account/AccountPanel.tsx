@@ -8,6 +8,7 @@ import { track } from "@/lib/analytics";
 import { fetchProfile, type Profile } from "@/lib/profile";
 import type { CountrySummary } from "@/lib/types";
 import { safeReturnPath, sendSignInCode, signOut, useUser, verifySignInCode } from "@/lib/auth";
+import { useTurnstile } from "@/lib/turnstile";
 import styles from "../contribute/Contribute.module.css";
 import own from "./Account.module.css";
 import PaperTexture from "@/components/PaperTexture";
@@ -163,13 +164,18 @@ function SignInForm({ returnTo }: { returnTo: string | null }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [resent, setResent] = useState(false);
+  const { ref: turnstileRef, enabled: botCheckOn, token: botToken, failed: botCheckFailed, reset: resetBotCheck } =
+    useTurnstile();
+  // Bot check still running (usually invisible and under a second).
+  const checking = botCheckOn && !botToken;
 
   async function sendCode(e?: React.FormEvent) {
     e?.preventDefault();
-    if (!EMAIL.test(email.trim()) || busy) return;
+    if (!EMAIL.test(email.trim()) || busy || checking) return;
     setBusy(true);
     setError(null);
-    const err = await sendSignInCode(email.trim());
+    const err = await sendSignInCode(email.trim(), botToken ?? undefined);
+    resetBotCheck();
     setBusy(false);
     if (err) {
       setError(err);
@@ -195,60 +201,60 @@ function SignInForm({ returnTo }: { returnTo: string | null }) {
     // The panel takes over from here: setup for new accounts, then back to returnTo.
   }
 
-  const errorLine = error && (
+  const shownError =
+    error ?? (botCheckFailed ? "Couldn't check that you're not a bot. Refresh the page and try again." : null);
+  const errorLine = shownError && (
     <p className="s-body error-text" role="alert">
-      {error}
+      {shownError}
     </p>
   );
 
-  if (step === "code") {
-    return (
-      <form onSubmit={verify} noValidate className={styles.stack}>
-        <label htmlFor="account-code" className="s-body">
-          We emailed a sign-in code to <b>{email.trim()}</b>. Enter it here.
-        </label>
-        <div className={form.inline}>
-          <input
-            id="account-code"
-            className={form.input}
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            value={code}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-            placeholder="123456"
-            maxLength={10}
-            autoFocus
-            required
-          />
-          <button type="submit" className={form.submit} disabled={!CODE.test(code) || busy}>
-            {busy ? "CHECKING…" : "SIGN IN"}
-          </button>
-        </div>
-        <span className="src-row">
-          {resent ? "New code sent. " : "No email? Check spam. "}
-          <button type="button" className={`src-row ${own.textButton}`} onClick={() => sendCode()} disabled={busy}>
-            Send a new code
-          </button>
-          {" · "}
-          <button
-            type="button"
-            className={`src-row ${own.textButton}`}
-            onClick={() => {
-              setStep("email");
-              setCode("");
-              setError(null);
-              setResent(false);
-            }}
-          >
-            Use a different email
-          </button>
-        </span>
-        {errorLine}
-      </form>
-    );
-  }
+  const codeStep = (
+    <form onSubmit={verify} noValidate className={styles.stack}>
+      <label htmlFor="account-code" className="s-body">
+        We emailed a sign-in code to <b>{email.trim()}</b>. Enter it here.
+      </label>
+      <div className={form.inline}>
+        <input
+          id="account-code"
+          className={form.input}
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          value={code}
+          onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+          placeholder="123456"
+          maxLength={10}
+          autoFocus
+          required
+        />
+        <button type="submit" className={form.submit} disabled={!CODE.test(code) || busy}>
+          {busy ? "CHECKING…" : "SIGN IN"}
+        </button>
+      </div>
+      <span className="src-row">
+        {resent ? "New code sent. " : "No email? Check spam. "}
+        <button type="button" className={`src-row ${own.textButton}`} onClick={() => sendCode()} disabled={busy || checking}>
+          Send a new code
+        </button>
+        {" · "}
+        <button
+          type="button"
+          className={`src-row ${own.textButton}`}
+          onClick={() => {
+            setStep("email");
+            setCode("");
+            setError(null);
+            setResent(false);
+          }}
+        >
+          Use a different email
+        </button>
+      </span>
+      {errorLine}
+    </form>
+  );
 
-  return (
+  const emailStep = (
     <form onSubmit={sendCode} noValidate className={styles.stack}>
       {returnTo && (
         <p className="s-body">
@@ -270,12 +276,20 @@ function SignInForm({ returnTo }: { returnTo: string | null }) {
           maxLength={254}
           required
         />
-        <button type="submit" className={form.submit} disabled={!EMAIL.test(email.trim()) || busy}>
+        <button type="submit" className={form.submit} disabled={!EMAIL.test(email.trim()) || busy || checking}>
           {busy ? "SENDING…" : "SEND CODE"}
         </button>
       </div>
       <span className="src-row">No password to remember, reuse or leak. Each code works once and expires after an hour.</span>
       {errorLine}
     </form>
+  );
+
+  // One widget for both steps, so "Send a new code" gets a fresh token too.
+  return (
+    <>
+      {step === "code" ? codeStep : emailStep}
+      <div ref={turnstileRef} />
+    </>
   );
 }
