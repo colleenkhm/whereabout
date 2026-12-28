@@ -34,9 +34,43 @@
   color: var(--c2-ink);
 }
 
+/* Add-a-trip offer under the toggles, after VISITED goes on. */
+.prompt {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--c2-ink);
+}
+
+/* Own line on phones, so the two buttons stay together. */
+.question {
+  flex-basis: 100%;
+}
+
+/* NOT NOW: same type as the toggles, no box. */
+.dismiss {
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  color: var(--c2-ink);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 @media (min-width: 900px) {
   .row {
     margin-top: 0;
     justify-content: flex-end;
+  }
+
+  .prompt {
+    justify-content: flex-end;
+  }
+
+  .question {
+    flex-basis: auto;
   }
 }

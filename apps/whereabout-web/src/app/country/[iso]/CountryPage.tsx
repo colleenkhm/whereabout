@@ -15,7 +15,7 @@ import {
   MdOutlineTipsAndUpdates,
   MdOutlineWbSunny,
 } from "react-icons/md";
-import { type SectionColors, type SectionPalette, type TicketColors } from "@/lib/color";
+import { INK_HEAD, type SectionColors, type SectionPalette, type TicketColors } from "@/lib/color";
 import { CONTRIBUTE_SECTIONS, OTHER_SECTION, useContributeMode } from "@/lib/contribute";
 import { refreshIfStale } from "@/lib/countryRepository";
 import { fetchRate } from "@/lib/currency";
@@ -162,6 +162,7 @@ export default function CountryPage({
       <CountryHeader
         isoCode={country.isoCode}
         name={country.nameCommon}
+        allCountries={allCountries}
         languages={facts.languages}
         nativeNames={facts.nativeNames}
         // Contribute mode: name and stamp only.
@@ -254,9 +255,6 @@ export default function CountryPage({
     </PaperTexture>
   );
 }
-
-// Details sheet header matches the ink departures bar.
-const INK_HEAD: SectionColors = { tint: "#1a1520", textColor: "#ffffff", accentOnWhite: "#1a1520" };
 
 // Match the tickets' ADD/DISPUTE stamps.
 const stampColors = (v: string): SectionColors => ({ tint: v, textColor: "#ffffff", accentOnWhite: v });
