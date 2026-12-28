@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MdCalculate } from "react-icons/md";
 import { monthAbbrev } from "@/lib/format";
 import type { ExchangeRate } from "@/lib/types";
 import SectionSource from "./SectionSource";
@@ -63,7 +64,8 @@ export function DeparturesBar(p: LocalFactsProps & { onOpen: () => void; onConve
           </span>
           {rate && (
             <button className={styles.convert} onClick={p.onConvert} data-umami-event="open-converter">
-              CONVERT +
+              <MdCalculate className={styles.convertIcon} aria-hidden />
+              CONVERT
             </button>
           )}
         </span>

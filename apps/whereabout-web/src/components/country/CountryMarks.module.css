@@ -1,4 +1,4 @@
-/* Sits under the country name, on the masthead's color 2. */
+/* On the masthead's color 2: under the name on mobile, right of the stamp on desktop. */
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -32,4 +32,11 @@
 .error {
   font-size: 13px;
   color: var(--c2-ink);
+}
+
+@media (min-width: 900px) {
+  .row {
+    margin-top: 0;
+    justify-content: flex-end;
+  }
 }

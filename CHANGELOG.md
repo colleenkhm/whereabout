@@ -51,6 +51,13 @@ refactors/doc updates unless they're worth calling out.
 - "Holidays" section on the country page — public holidays, sourced from
   Nager.Date. Data is imported; the section isn't in the app yet.
 
+### Changed
+- Country page header: on desktop, the flag stamp sits next to the country
+  name and the Visited/Interested buttons move to the right. On phones, the
+  local time and currency line is bigger. Convert is now a clearly clickable
+  button with a calculator icon.
+
+
 ## [0.15.1] — 2026-12-08
 
 ### Changed
