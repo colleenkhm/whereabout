@@ -54,6 +54,11 @@ refactors/doc updates unless they're worth calling out.
   Nager.Date. Data is imported; the section isn't in the app yet.
 
 ### Changed
+- Your countries on the Account page: visited countries are filled green
+  and wanted-to-visit ones have a dashed outline, on a tinted background,
+  so the two lists are easy to tell apart. Staging only (behind the
+  `accounts` flag).
+
 - Country page header: on desktop, the flag stamp sits next to the country
   name and the Visited/Interested buttons move to the right. On phones, the
   local time and currency line is bigger. Convert is now a clearly clickable
