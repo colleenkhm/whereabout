@@ -41,7 +41,6 @@ export default function CountryHeader(p: Props) {
               <div className={`tk-eyebrow ${styles.eyebrow}`}>DESTINATION</div>
               <h1 className={styles.name}>{p.name}</h1>
               {hemisphere && <div className={`tf-sub ${styles.hemisphere}`}>{hemisphere}</div>}
-              {hasFacts && <CountryMarks isoCode={p.isoCode} />}
             </div>
             <div className={styles.flagCol}>
               <FlagStamp
@@ -50,6 +49,12 @@ export default function CountryHeader(p: Props) {
                 outlined={isWhitish(p.nav)}
               />
             </div>
+            {/* Under the name on mobile; right-aligned past the stamp on desktop. */}
+            {hasFacts && (
+              <div className={styles.marksCol}>
+                <CountryMarks isoCode={p.isoCode} />
+              </div>
+            )}
           </div>
         </div>
         {hasFacts && <DeparturesBar {...p} onOpen={p.onOpenDetails} onConvert={p.onOpenConverter} />}

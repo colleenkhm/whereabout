@@ -23,10 +23,20 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title flag"
+    "marks flag";
   align-items: center;
 }
 
 .titleCol {
+  grid-area: title;
+  min-width: 0;
+}
+
+.marksCol {
+  grid-area: marks;
+  align-self: start;
   min-width: 0;
 }
 
@@ -45,6 +55,7 @@
 }
 
 .flagCol {
+  grid-area: flag;
   position: relative;
   margin-left: 18px;
 }
@@ -56,7 +67,19 @@
   .masthead {
     padding: 20px 20px 24px;
   }
+  /* Name, then the stamp beside it, then the toggles right-aligned. */
+  .inner {
+    /* Toggles never shrink under the stamp: a long name wraps instead. */
+    grid-template-columns: minmax(0, max-content) auto minmax(max-content, 1fr);
+    grid-template-areas: "title flag marks";
+  }
   .flagCol {
     margin-left: 28px;
+  }
+  .marksCol {
+    align-self: center;
+    justify-self: end;
+    margin-left: 28px;
+    padding-right: 12px;
   }
 }

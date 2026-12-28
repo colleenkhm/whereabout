@@ -54,6 +54,11 @@ refactors/doc updates unless they're worth calling out.
   Nager.Date. Data is imported; the section isn't in the app yet.
 
 ### Changed
+- Country page header: on desktop, the flag stamp sits next to the country
+  name and the Visited/Interested buttons move to the right. On phones, the
+  local time and currency line is bigger. Convert is now a clearly clickable
+  button with a calculator icon.
+
 - On desktop, the home page's Get involved, Sign in and Sources & credits
   buttons (and the US BETA label) are bigger, so they stand out from the
   moving flags.
