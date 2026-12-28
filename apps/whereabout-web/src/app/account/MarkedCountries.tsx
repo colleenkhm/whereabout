@@ -22,7 +22,7 @@ export default function MarkedCountries() {
         <MdOutlinePublic size={22} aria-hidden />
         <h2 className="sec-name">Your countries</h2>
       </div>
-      <div className={styles.body}>
+      <div className={`${styles.body} ${own.marksBody}`}>
         {marks === undefined ? (
           <p className="s-body">Loading…</p>
         ) : marks === null ? (
@@ -47,7 +47,7 @@ export default function MarkedCountries() {
                   <ul className={own.countries}>
                     {list.map((m) => (
                       <li key={m.isoCode}>
-                        <Link href={`/country/${m.isoCode.toLowerCase()}`} className={`s-body ${own.country}`}>
+                        <Link href={`/country/${m.isoCode.toLowerCase()}`} className={`s-body ${own.country} ${own[kind]}`}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={`https://flagcdn.com/w40/${m.isoCode.toLowerCase()}.png`}

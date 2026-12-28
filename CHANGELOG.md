@@ -51,6 +51,13 @@ refactors/doc updates unless they're worth calling out.
 - "Holidays" section on the country page — public holidays, sourced from
   Nager.Date. Data is imported; the section isn't in the app yet.
 
+### Changed
+- Your countries on the Account page: visited countries are filled green
+  and wanted-to-visit ones have a dashed outline, on a tinted background,
+  so the two lists are easy to tell apart. Staging only (behind the
+  `accounts` flag).
+
+
 ## [0.15.1] — 2026-12-08
 
 ### Changed
