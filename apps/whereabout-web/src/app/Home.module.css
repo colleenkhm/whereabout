@@ -36,3 +36,17 @@
   width: 100%;
   max-width: 580px;
 }
+
+/* Desktop: more room from the edges for the bigger tags. */
+@media (min-width: 900px) {
+  .corner {
+    top: 24px;
+  }
+  .left {
+    left: 24px;
+  }
+  .right {
+    right: 24px;
+    gap: 12px;
+  }
+}

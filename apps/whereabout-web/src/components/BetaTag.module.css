@@ -22,3 +22,12 @@
   background: var(--ink);
   color: #fff;
 }
+
+/* Desktop home: matches the bigger link tags (linkTags.module.css .filled). */
+@media (min-width: 900px) {
+  .filled {
+    padding: 8px 14px;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+  }
+}

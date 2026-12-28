@@ -18,6 +18,8 @@ refactors/doc updates unless they're worth calling out.
 ## [Unreleased]
 
 ### Added
+- The site's version number now shows at the bottom of the Sources &
+  credits page, next to Built by.
 - Sign in or create an account with a code sent by email, from a new Sign in
   link in the header. Staging only (behind the `accounts` flag); not
   visible on prod yet.
@@ -57,6 +59,18 @@ refactors/doc updates unless they're worth calling out.
   so the two lists are easy to tell apart. Staging only (behind the
   `accounts` flag).
 
+- Country page header: on desktop, the flag stamp sits next to the country
+  name and the Visited/Interested buttons move to the right. On phones, the
+  local time and currency line is bigger. Convert is now a clearly clickable
+  button with a calculator icon.
+
+- On desktop, the home page's Get involved, Sign in and Sources & credits
+  buttons (and the US BETA label) are bigger, so they stand out from the
+  moving flags.
+
+### Fixed
+- On phones, the header's Get involved and Sign in links no longer run off
+  the edge of the screen. They move to their own line when there isn't room.
 
 ## [0.15.1] — 2026-12-08
 
