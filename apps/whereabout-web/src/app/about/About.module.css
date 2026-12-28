@@ -46,6 +46,9 @@
   margin: 0 auto 40px;
   padding-top: 14px;
   border-top: 1px solid rgba(26, 21, 32, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
 }
 
 @media (min-width: 900px) {

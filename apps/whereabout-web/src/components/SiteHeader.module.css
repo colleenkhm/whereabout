@@ -19,7 +19,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  /* Narrow phones: the links drop to their own line instead of running off the page. */
+  flex-wrap: wrap;
+  gap: 10px 12px;
   color: var(--text);
 }
 
@@ -46,6 +48,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  /* Stays right-aligned when wrapped. */
+  margin-left: auto;
 }
 
 .beta {
