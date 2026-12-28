@@ -27,3 +27,13 @@
   border-color: var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
 }
+
+/* Desktop home: bigger, so the tags aren't lost against the moving flags. BetaTag's .filled matches. */
+@media (min-width: 900px) {
+  .filled {
+    padding: 8px 14px;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+}

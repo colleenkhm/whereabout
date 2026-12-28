@@ -53,6 +53,11 @@ refactors/doc updates unless they're worth calling out.
 - "Holidays" section on the country page — public holidays, sourced from
   Nager.Date. Data is imported; the section isn't in the app yet.
 
+### Changed
+- On desktop, the home page's Get involved, Sign in and Sources & credits
+  buttons (and the US BETA label) are bigger, so they stand out from the
+  moving flags.
+
 ### Fixed
 - On phones, the header's Get involved and Sign in links no longer run off
   the edge of the screen. They move to their own line when there isn't room.
