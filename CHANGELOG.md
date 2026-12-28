@@ -18,6 +18,8 @@ refactors/doc updates unless they're worth calling out.
 ## [Unreleased]
 
 ### Added
+- The site's version number now shows at the bottom of the Sources &
+  credits page, next to Built by.
 - Sign in or create an account with a code sent by email, from a new Sign in
   link in the header. Staging only (behind the `accounts` flag); not
   visible on prod yet.
