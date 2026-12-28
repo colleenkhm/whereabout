@@ -42,8 +42,12 @@ export const safeReturnPath = (path: string | null): string | null =>
   path && /^\/(?![/\\])/.test(path) ? path : null;
 
 // Emails a one-time code; also creates the account on first use.
-export async function sendSignInCode(email: string): Promise<string | null> {
-  const { error } = await authClient().auth.signInWithOtp({ email });
+// captchaToken: from useTurnstile; required once Supabase's CAPTCHA protection is on.
+export async function sendSignInCode(email: string, captchaToken?: string): Promise<string | null> {
+  const { error } = await authClient().auth.signInWithOtp({
+    email,
+    options: captchaToken ? { captchaToken } : undefined,
+  });
   if (!error) return null;
   return error.status === 429
     ? "We're sending a lot of sign-in codes right now. Please try again in a few minutes."
