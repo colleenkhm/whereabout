@@ -51,6 +51,12 @@ refactors/doc updates unless they're worth calling out.
 - "Holidays" section on the country page — public holidays, sourced from
   Nager.Date. Data is imported; the section isn't in the app yet.
 
+### Changed
+- On desktop, the home page's Get involved, Sign in and Sources & credits
+  buttons (and the US BETA label) are bigger, so they stand out from the
+  moving flags.
+
+
 ## [0.15.1] — 2026-12-08
 
 ### Changed
