@@ -137,11 +137,21 @@ export default function About() {
           })}
         </div>
         <div className={styles.byline}>
-          <div className="tf-label ink-soft">
-            BUILT BY
+          <div>
+            <div className="tf-label ink-soft">
+              BUILT BY
+            </div>
+            <div className={`s-body ${styles.small} ${styles.builder}`}>
+              Colleen Murray
+            </div>
           </div>
-          <div className={`s-body ${styles.small} ${styles.builder}`}>
-            Colleen Murray
+          <div>
+            <div className="tf-label ink-soft">
+              VERSION
+            </div>
+            <div className={`s-body ${styles.small} ${styles.builder}`}>
+              {process.env.NEXT_PUBLIC_SITE_VERSION}
+            </div>
           </div>
         </div>
       </main>
