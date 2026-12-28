@@ -1,7 +1,7 @@
 "use client";
 
 import { cssVars, isWhitish, readableTextColor, type SectionColors } from "@/lib/color";
-import type { ExchangeRate, LanguageEntry } from "@/lib/types";
+import type { CountrySummary, ExchangeRate, LanguageEntry } from "@/lib/types";
 import { CountryMarks } from "../AccountsGate";
 import SiteHeader from "../SiteHeader";
 import { FlagStamp } from "../Stamp";
@@ -12,6 +12,8 @@ import styles from "./CountryHeader.module.css";
 interface Props {
   isoCode: string;
   name: string;
+  // For the add-a-trip form behind VISITED.
+  allCountries: CountrySummary[];
   languages: LanguageEntry[];
   nativeNames: Record<string, string>;
   timezone: string | null;
@@ -52,7 +54,7 @@ export default function CountryHeader(p: Props) {
             {/* Under the name on mobile; right-aligned past the stamp on desktop. */}
             {hasFacts && (
               <div className={styles.marksCol}>
-                <CountryMarks isoCode={p.isoCode} />
+                <CountryMarks isoCode={p.isoCode} name={p.name} allCountries={p.allCountries} />
               </div>
             )}
           </div>

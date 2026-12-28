@@ -91,6 +91,9 @@ export interface SectionColors {
   accentOnWhite: string;
 }
 
+// Header of sheets opened from the country masthead; matches the ink departures bar.
+export const INK_HEAD: SectionColors = { tint: "#1a1520", textColor: "#ffffff", accentOnWhite: "#1a1520" };
+
 export interface TicketColors {
   body: SectionColors;
   stub: SectionColors;

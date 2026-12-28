@@ -54,6 +54,12 @@ refactors/doc updates unless they're worth calling out.
   Nager.Date. Data is imported; the section isn't in the app yet.
 
 ### Changed
+- Marking a country Visited now asks if you want to add a trip there,
+  unless one of your trips already includes it. Add trip opens the trip
+  form with the country already picked; once saved, View trip links to
+  it. Also fixed: tapping Visited or Interested right as the page loads
+  no longer gets undone. Staging only (behind the `accounts` flag).
+
 - Your countries on the Account page: visited countries are filled green
   and wanted-to-visit ones have a dashed outline, on a tinted background,
   so the two lists are easy to tell apart. Staging only (behind the

@@ -15,15 +15,18 @@ import styles from "./Profile.module.css";
 export default function TripForm({
   userId,
   trip,
+  initialCountries,
   countries,
   onDone,
 }: {
   userId: string;
   trip?: TripDetail;
+  // New trips only: countries already picked (e.g. the page it was opened from).
+  initialCountries?: string[];
   countries: CountrySummary[];
   onDone: (id: string | null) => void;
 }) {
-  const [picked, setPicked] = useState<string[]>(trip?.countryIds ?? []);
+  const [picked, setPicked] = useState<string[]>(trip?.countryIds ?? initialCountries ?? []);
   const [arrivals, setArrivals] = useState<Record<string, string>>(() =>
     Object.fromEntries((trip?.stops ?? []).map((s) => [s.countryId, s.arrivalDate ?? ""])),
   );
